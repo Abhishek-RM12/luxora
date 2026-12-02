@@ -9,7 +9,7 @@ import {
     getSellerReport,
     addSellerExpense,
     getPublicSellerReport
-} from '../controllers/SellerController.js'; // Or userController.js
+} from '../controllers/sellerController.js'; // Or userController.js
 import { protect, isSeller } from '../middleware/authMiddleware.js'; // Import your middleware
 
 // --- Existing Seller Routes ---
