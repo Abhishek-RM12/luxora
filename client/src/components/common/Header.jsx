@@ -113,9 +113,9 @@ const Header = ({ openChatbot }) => { // ✅ Prop added here
 
     return (
         <>
-            <header className="bg-white text-gray-800 p-4 shadow-md sticky top-0 z-50 dark:bg-gray-800 dark:text-gray-200 dark:border-b dark:border-gray-700">
-                <div className="container mx-auto flex justify-between items-center">
-                    <div className="flex-1 flex justify-start items-center">
+            <header className="bg-white text-gray-800 px-3 py-3 sm:p-4 shadow-md sticky top-0 z-50 dark:bg-gray-800 dark:text-gray-200 dark:border-b dark:border-gray-700">
+                <div className="container mx-auto flex justify-between items-center gap-2">
+                    <div className="flex-1 flex justify-start items-center min-w-0">
                         {user?.role !== 'admin' && (
                             <button onClick={toggleSidebar} className="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Open menu">
                                 <Menu className="w-6 h-6" />
@@ -124,12 +124,12 @@ const Header = ({ openChatbot }) => { // ✅ Prop added here
                     </div>
 
                     <div className="flex-1 flex justify-center">
-                        <Link to="/" className="text-3xl font-bold text-primary flex items-center gap-2">
+                        <Link to="/" className="text-2xl sm:text-3xl font-bold text-primary flex items-center gap-2 whitespace-nowrap">
                            <span>LUXORA</span>
                         </Link>
                     </div>
 
-                    <div className="flex-1 flex items-center justify-end space-x-2 sm:space-x-4">
+                    <div className="flex-1 flex items-center justify-end space-x-3 sm:space-x-4 min-w-0">
                         <Link to="/" className="hidden lg:flex items-center gap-2 font-semibold hover:text-primary transition-colors">
                             <Home className="w-5 h-5" />
                         </Link>
@@ -137,34 +137,42 @@ const Header = ({ openChatbot }) => { // ✅ Prop added here
                         {user?.role !== 'admin' && (
                             <>
                                 <Link to="/cart" className="relative hover:text-primary transition-colors" aria-label="Shopping cart">
-                                    <ShoppingCart className="w-6 h-6" />
+                                    <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6" />
                                     {cartItemCount > 0 && (
-                                        <span className="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{cartItemCount}</span>
+                                        <span className="absolute -top-2 -right-2.5 sm:-right-3 bg-red-500 text-white text-[10px] sm:text-xs rounded-full h-4 w-4 sm:h-5 sm:w-5 flex items-center justify-center">{cartItemCount}</span>
                                     )}
                                 </Link>
-                                <Link to="/wishlist" className="hidden sm:flex hover:text-primary transition-colors" aria-label="Wishlist">
-                                    <Heart className="w-6 h-6" />
+                                <Link to="/wishlist" className="flex hover:text-primary transition-colors" aria-label="Wishlist">
+                                    <Heart className="w-5 h-5 sm:w-6 sm:h-6" />
                                 </Link>
                             </>
                         )}
 
                         {user ? (
                             <button onClick={() => setIsProfileSidebarOpen(true)} className="flex items-center gap-1 font-semibold hover:text-primary transition-colors">
-                                <span className="hidden sm:inline">{user?.name?.split(' ')[0] || 'Account'}</span>
+                                <span className="hidden sm:inline truncate max-w-[100px]">{user?.name?.split(' ')[0] || 'Account'}</span>
                                 <User className="w-5 h-5 sm:hidden"/>
                                 <ChevronDown className="w-4 h-4 hidden sm:inline"/>
                             </button>
                         ) : (
-                            <Link to="/login" className="hidden lg:flex items-center gap-1 font-semibold hover:text-primary transition-colors">
-                                <LogIn className="w-5 h-5" /> Login
+                            <Link to="/login" className="flex items-center gap-1 font-semibold hover:text-primary transition-colors" aria-label="Login">
+                                <LogIn className="w-5 h-5" /> <span className="hidden md:inline">Login</span>
                             </Link>
                         )}
                         <div id="google_translate_element" style={{ display: 'none' }}></div>
                     </div>
                 </div>
 
+                {isSidebarOpen && (
+                    <div
+                        className="fixed inset-0 bg-black/50 z-[55]"
+                        onClick={toggleSidebar}
+                        aria-hidden="true"
+                    />
+                )}
+
                 {/* Main Category Sidebar */}
-                <div className={`fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-xl z-[60] transform transition-transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className={`fixed top-0 left-0 h-full w-[85vw] max-w-xs sm:w-72 bg-white dark:bg-gray-800 shadow-xl z-[60] transform transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                     <div className="p-6 border-b flex justify-between items-center bg-primary text-white dark:bg-gray-700">
                         <h3 className="text-xl font-bold">Menu</h3>
                         <button onClick={toggleSidebar} className="text-white hover:text-gray-200">

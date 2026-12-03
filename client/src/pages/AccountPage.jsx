@@ -187,12 +187,12 @@ const AccountPage = () => {
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto my-8 dark:bg-gray-800">
-                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-8">My Account</h1>
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-4xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8">My Account</h1>
 
                 {/* Tab Navigation */}
-                <div className="border-b border-gray-200 dark:border-gray-700 mb-8">
-                    <nav className="-mb-px flex flex-wrap space-x-6 md:space-x-8" aria-label="Tabs">
+                <div className="border-b border-gray-200 dark:border-gray-700 mb-6 sm:mb-8 overflow-x-auto">
+                    <nav className="-mb-px flex gap-4 sm:gap-6 md:gap-8" aria-label="Tabs">
                         <button onClick={() => setActiveTab('profile')} className={`whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-base md:text-lg transition-colors ${activeTab === 'profile' ? 'border-primary text-primary dark:border-primary-light dark:text-primary-light' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500'}`}>Profile</button>
                         {!user?.isAdmin && (<button onClick={() => setActiveTab('orders')} className={`whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-base md:text-lg transition-colors ${activeTab === 'orders' ? 'border-primary text-primary dark:border-primary-light dark:text-primary-light' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500'}`}>My Orders</button>)}
                         {user?.isSeller ? (<button onClick={() => setActiveTab('seller-dashboard')} className={`whitespace-nowrap pb-4 px-1 border-b-2 font-medium text-base md:text-lg transition-colors ${activeTab === 'seller-dashboard' ? 'border-primary text-primary dark:border-primary-light dark:text-primary-light' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:border-gray-500'}`}>Seller Dashboard</button>)

@@ -73,7 +73,7 @@ function App() {
             {/* Pass openChatbot to Header for sidebar triggers */}
             <Header openChatbot={openChatbot} />
 
-            <main className="flex-grow container mx-auto px-4 py-8">
+            <main className="flex-grow container mx-auto px-3 sm:px-4 md:px-6 py-4 sm:py-8">
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/product/:id" element={<ProductPage />} />

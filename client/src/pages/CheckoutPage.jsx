@@ -264,16 +264,16 @@ if (typeof window !== 'undefined' && window.Razorpay) {
     // --- Render ---
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto my-8 dark:bg-gray-800">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-4xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
                 {/* Header */}
-                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-8 text-center flex items-center justify-center gap-3 dark:text-gray-100">
-                    <CreditCard className="w-7 h-7 md:w-8 md:h-8 text-primary" /> Checkout
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 sm:mb-8 text-center flex items-center justify-center gap-2 sm:gap-3 dark:text-gray-100">
+                    <CreditCard className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-primary" /> Checkout
                 </h1>
 
                 {/* Main Grid */}
-                <form onSubmit={paymentHandler} className="grid md:grid-cols-5 gap-8">
+                <form onSubmit={paymentHandler} className="grid grid-cols-1 lg:grid-cols-5 gap-6 md:gap-8">
                     {/* Left Column: Shipping & Payment */}
-                    <div className="md:col-span-3 space-y-6 md:space-y-8">
+                    <div className="lg:col-span-3 space-y-6 md:space-y-8">
                         {/* Shipping Address Section */}
                         <div className="border rounded-xl p-4 md:p-6 shadow-sm dark:border-gray-700">
                             {/* ... Address display and 'Change' button ... */}
@@ -316,7 +316,7 @@ if (typeof window !== 'undefined' && window.Razorpay) {
                     </div>
 
                     {/* Right Column: Order Summary */}
-                    <div className="md:col-span-2 bg-gray-50 rounded-xl p-4 md:p-6 flex flex-col dark:bg-gray-700/50">
+                    <div className="lg:col-span-2 bg-gray-50 rounded-xl p-4 md:p-6 flex flex-col dark:bg-gray-700/50">
                         {/* ... Order summary details (use displayPrices) ... */}
                          <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-6 border-b pb-3 dark:text-gray-100 dark:border-gray-600">Order Summary</h2>
                         <div className="space-y-2 text-base md:text-lg text-gray-700 flex-grow dark:text-gray-300">

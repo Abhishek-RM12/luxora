@@ -46,10 +46,10 @@ const MyProductsPage = () => {
     if (error) return <div className="text-center text-red-500">{error}</div>;
 
     return (
-        <div className="container mx-auto p-4 bg-white rounded-lg shadow-lg">
-            <div className="flex justify-between items-center mb-6">
-                <h1 className="text-3xl font-bold text-gray-800 flex items-center">
-                    <Package className="mr-3 text-primary" size={32} />
+        <div className="container mx-auto p-4 sm:p-6 bg-white rounded-lg shadow-lg my-4 sm:my-8">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 flex items-center">
+                    <Package className="mr-2 sm:mr-3 text-primary" size={28} />
                     My Products
                 </h1>
                 <Link to="/seller/product/create" className="bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-dark flex items-center transition-colors">

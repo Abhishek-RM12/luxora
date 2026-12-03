@@ -38,10 +38,10 @@ const AddProductsModal = ({ wishlist, onClose }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-2xl h-[90vh] flex flex-col">
-                <div className="flex justify-between items-center mb-4 pb-4 border-b dark:border-gray-700">
-                    <h3 className="text-xl font-semibold dark:text-white">Add Products to "{wishlist.name}"</h3>
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-3 sm:p-4">
+            <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow-xl w-full max-w-2xl h-[90vh] flex flex-col">
+                <div className="flex justify-between items-center mb-4 pb-3 sm:pb-4 border-b dark:border-gray-700 gap-2">
+                    <h3 className="text-lg sm:text-xl font-semibold dark:text-white truncate">Add Products to "{wishlist.name}"</h3>
                     <button onClick={onClose} className="p-1 rounded-full text-gray-500 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
                         <X />
                     </button>
@@ -65,16 +65,16 @@ const AddProductsModal = ({ wishlist, onClose }) => {
                                 // Check if the product is already in the specific wishlist we are viewing
                                 const isInThisWishlist = wishlist.items.some(item => item.product?._id === product._id);
                                 return (
-                                    <div key={product._id} className="flex items-center gap-4 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50">
-                                        <img src={product.image} alt={product.name} className="w-16 h-16 object-cover rounded-md" />
-                                        <div className="flex-grow">
-                                            <p className="font-semibold dark:text-gray-200">{product.name}</p>
-                                            <p className="text-sm text-gray-500 dark:text-gray-400">{formatCurrency(product.price)}</p>
+                                    <div key={product._id} className="flex items-center gap-3 sm:gap-4 p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                        <img src={product.image} alt={product.name} className="w-12 h-12 sm:w-16 sm:h-16 object-cover rounded-md flex-shrink-0" />
+                                        <div className="flex-grow min-w-0">
+                                            <p className="font-semibold text-sm sm:text-base dark:text-gray-200 truncate">{product.name}</p>
+                                            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{formatCurrency(product.price)}</p>
                                         </div>
                                         <button
                                             onClick={() => handleAddItem(product._id)}
                                             disabled={isInThisWishlist || isAdding === product._id}
-                                            className="px-3 py-1 text-sm font-semibold rounded-full flex items-center gap-1 transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-primary/10 text-primary hover:bg-primary/20"
+                                            className="px-3 py-1 text-xs sm:text-sm font-semibold rounded-full flex items-center gap-1 flex-shrink-0 transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-primary/10 text-primary hover:bg-primary/20"
                                         >
                                             {isAdding === product._id ? <LoadingSpinner size="small" /> : <Plus size={16} />}
                                             {isInThisWishlist ? 'Added' : 'Add'}

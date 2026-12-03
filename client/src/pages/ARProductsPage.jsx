@@ -9,11 +9,7 @@ import NotificationToast from '../components/common/NotificationToast';
 
 // ─── Sub-Component: 3D AR Viewer ──────────────────────────────────────────────
 const ARViewer = ({ modelSrc, poster, alt }) => (
-  <div style={{
-    width: '100%', height: '480px', background: '#F7F7F7',
-    borderRadius: '24px', overflow: 'hidden', position: 'relative',
-    boxShadow: 'inset 0 0 20px rgba(0,0,0,0.02)',
-  }}>
+  <div className="w-full h-[300px] sm:h-[400px] lg:h-[480px] bg-[#F7F7F7] rounded-3xl overflow-hidden relative shadow-inner">
     <model-viewer
       key={modelSrc}
       src={modelSrc}
@@ -382,12 +378,12 @@ export default function ARProductsPage() {
   };
 
   const tabBtn = (id) => ({
-    padding: '12px 20px', borderRadius: '10px', border: 'none',
+    padding: '10px 14px', borderRadius: '10px', border: 'none',
     background: mode === id ? (id === 'camera' ? '#7c3aed' : '#111') : 'transparent',
     color: mode === id ? '#fff' : '#111',
     boxShadow: mode === id ? '0 4px 12px rgba(0,0,0,0.15)' : 'none',
-    cursor: 'pointer', fontWeight: '700', fontSize: '14px',
-    transition: 'all 0.3s ease', whiteSpace: 'nowrap',
+    cursor: 'pointer', fontWeight: '700', fontSize: '13px',
+    transition: 'all 0.3s ease', whiteSpace: 'nowrap', flex: '1 1 auto',
   });
 
   const dbProduct = findDbProduct(selected);
@@ -453,23 +449,23 @@ export default function ARProductsPage() {
   );
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '40px auto', padding: '0 24px', fontFamily: '"Inter", "Segoe UI", sans-serif', color: '#1A1A1A' }}>
+    <div className="max-w-6xl mx-auto my-4 sm:my-10 px-2 sm:px-6 text-[#1A1A1A]" style={{ fontFamily: '"Inter", "Segoe UI", sans-serif' }}>
 
       {showToast && (
         <NotificationToast message={toastMsg} type={toastType} onClose={() => setShowToast(false)} />
       )}
 
       {/* Page Header */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '20px' }}>
+      <header className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-6 sm:mb-8 gap-4 sm:gap-5">
         <div>
-          <h1 style={{ fontSize: '36px', fontWeight: '800', marginBottom: '8px', letterSpacing: '-1px' }}>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-2 tracking-tight">
             Luxora Immersive AR Studio
           </h1>
-          <p style={{ color: '#666', fontSize: '17px' }}>
+          <p className="text-[#666] text-sm sm:text-base md:text-[17px]">
             Try <strong>any product</strong> live in your room using real-time camera projection.
           </p>
         </div>
-        <div style={{ display: 'flex', background: '#F0F0F0', padding: '5px', borderRadius: '14px', gap: '4px' }}>
+        <div className="flex flex-wrap w-full lg:w-auto bg-[#F0F0F0] p-1.5 rounded-2xl gap-1">
           <button onClick={() => { setMode('camera'); startCamera(); }} style={tabBtn('camera')}>
             📷 Live Camera AR
           </button>
@@ -483,18 +479,15 @@ export default function ARProductsPage() {
       </header>
 
       {/* Catalog Search & Category Filters */}
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}>
+      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center mb-4">
         <input
           type="text"
           placeholder="🔍 Search all store products (Cosmetics, Apparel, Electronics...)"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          style={{
-            flex: '1 1 300px', padding: '12px 18px', borderRadius: '12px',
-            border: '1px solid #E0E0E0', fontSize: '14px', outline: 'none',
-          }}
+          className="flex-1 min-w-0 px-4 py-3 rounded-xl border border-[#E0E0E0] text-sm outline-none"
         />
-        <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
+        <div className="flex gap-2 overflow-x-auto pb-1">
           {categories.map(cat => (
             <button
               key={cat}
@@ -538,7 +531,7 @@ export default function ARProductsPage() {
 
         {/* ── LIVE CAMERA AR (PRIMARY) ── */}
         {mode === 'camera' && (
-          <div style={{ background: '#fff', borderRadius: '32px', border: '1px solid #F0F0F0', padding: '32px', boxShadow: '0 20px 60px rgba(0,0,0,0.04)' }}>
+          <div className="bg-white rounded-3xl border border-[#F0F0F0] p-4 sm:p-6 md:p-8 shadow-sm">
             
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
               <div>
@@ -618,10 +611,8 @@ export default function ARProductsPage() {
                 ref={camViewRef}
                 onMouseMove={onCamMouseMove} onMouseUp={onCamMouseUp} onMouseLeave={onCamMouseUp}
                 onTouchMove={onCamMouseMove} onTouchEnd={onCamMouseUp}
-                style={{
-                  position: 'relative', width: '100%', height: '580px', borderRadius: '24px',
-                  overflow: 'hidden', background: '#000', cursor: camIsDragging ? 'grabbing' : 'default',
-                }}
+                className="relative w-full h-[340px] sm:h-[460px] lg:h-[580px] rounded-3xl overflow-hidden bg-black"
+                style={{ cursor: camIsDragging ? 'grabbing' : 'default' }}
               >
                 <video
                   ref={videoRef}
@@ -657,13 +648,7 @@ export default function ARProductsPage() {
                 </div>
 
                 {/* Drag Hint */}
-                <div style={{
-                  position: 'absolute', bottom: '20px', left: '50%', transform: 'translateX(-50%)',
-                  background: 'rgba(255,255,255,0.92)', color: '#111', padding: '10px 22px',
-                  borderRadius: '40px', fontSize: '13px', fontWeight: '700',
-                  backdropFilter: 'blur(8px)', boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
-                  whiteSpace: 'nowrap',
-                }}>
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 text-[#111] px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold backdrop-blur-md shadow-md max-w-[90%] text-center whitespace-normal sm:whitespace-nowrap">
                   👆 Drag to position • Sliders above to resize
                 </div>
               </div>
@@ -685,9 +670,9 @@ export default function ARProductsPage() {
 
         {/* ── VIRTUAL STAGING VIEW ── */}
         {mode === 'tryroom' && (
-          <div style={{ background: '#fff', borderRadius: '32px', border: '1px solid #F0F0F0', padding: '32px', boxShadow: '0 20px 60px rgba(0,0,0,0.04)' }}>
+          <div className="bg-white rounded-3xl border border-[#F0F0F0] p-4 sm:p-6 md:p-8 shadow-sm">
             {!roomImage ? (
-              <div onClick={() => fileRef.current.click()} style={{ border: '3px dashed #E5E5E5', borderRadius: '24px', padding: '100px 24px', textAlign: 'center', cursor: 'pointer', backgroundColor: '#FAFAFA' }}>
+              <div onClick={() => fileRef.current.click()} className="border-2 border-dashed border-[#E5E5E5] rounded-3xl py-16 sm:py-24 px-4 sm:px-6 text-center cursor-pointer bg-[#FAFAFA]">
                 <div style={{ fontSize: '64px', marginBottom: '24px' }}>🛋️</div>
                 <h3 style={{ fontSize: '22px', fontWeight: '700', marginBottom: '12px' }}>Upload Room Photo</h3>
                 <p style={{ color: '#888', maxWidth: '440px', margin: '0 auto 30px', fontSize: '16px' }}>
@@ -721,7 +706,8 @@ export default function ARProductsPage() {
                   ref={canvasRef}
                   onMouseMove={onMouseMove} onMouseUp={onMouseUp} onMouseLeave={onMouseUp}
                   onTouchMove={onMouseMove} onTouchEnd={onMouseUp}
-                  style={{ position: 'relative', width: '100%', height: '580px', borderRadius: '24px', overflow: 'hidden', cursor: isDragging ? 'grabbing' : 'crosshair' }}
+                  className="relative w-full h-[340px] sm:h-[460px] lg:h-[580px] rounded-3xl overflow-hidden"
+                  style={{ cursor: isDragging ? 'grabbing' : 'crosshair' }}
                 >
                   <img src={roomImage} alt="Room" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <img
@@ -751,12 +737,13 @@ export default function ARProductsPage() {
 
         {/* ── INTERACTIVE 3D VIEW ── */}
         {mode === 'viewer' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 1.3fr) 1fr', gap: '60px', alignItems: 'center' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
             {selected.has3DModel ? (
               <ARViewer modelSrc={selected.modelSrc} poster={selected.previewImg} alt={selected.name} />
             ) : (
-              <div style={{ width: '100%', height: '480px', background: '#F7F7F7', borderRadius: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative' }}>
-                <img src={selected.previewImg} alt={selected.name} style={{ maxHeight: '280px', objectFit: 'contain', filter: 'drop-shadow(0 15px 25px rgba(0,0,0,0.15))' }} />
+              <div className="w-full h-[320px] sm:h-[400px] lg:h-[480px] bg-[#F7F7F7] rounded-3xl flex flex-col items-center justify-center p-6 relative">
+                <img src={selected.previewImg} alt={selected.name} className="max-h-[200px] sm:max-h-[260px] lg:max-h-[280px] object-contain drop-shadow-xl" />
                 <button
                   onClick={() => { setMode('camera'); startCamera(); }}
                   style={{ marginTop: '24px', padding: '14px 28px', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', color: '#fff', border: 'none', borderRadius: '40px', fontWeight: '700', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 8px 20px rgba(124,58,237,0.25)' }}
@@ -765,12 +752,13 @@ export default function ARProductsPage() {
                 </button>
               </div>
             )}
+            </div>
 
-            <section style={{ padding: '20px 0' }}>
-              <span style={{ fontSize: '13px', fontWeight: '700', textTransform: 'uppercase', color: '#B0B0B0', letterSpacing: '2px' }}>{selected.category}</span>
-              <h2 style={{ fontSize: '38px', fontWeight: '800', margin: '14px 0', letterSpacing: '-0.5px' }}>{selected.name}</h2>
-              <p style={{ fontSize: '28px', fontWeight: '600', marginBottom: '20px' }}>{selected.price}</p>
-              <p style={{ color: '#555', fontSize: '16px', lineHeight: '1.7', marginBottom: '32px', maxWidth: '500px' }}>{selected.description}</p>
+            <section className="lg:col-span-5 py-2 sm:py-5">
+              <span className="text-xs sm:text-sm font-bold uppercase text-[#B0B0B0] tracking-widest">{selected.category}</span>
+              <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold my-3 tracking-tight">{selected.name}</h2>
+              <p className="text-2xl sm:text-[28px] font-semibold mb-4 sm:mb-5">{selected.price}</p>
+              <p className="text-[#555] text-sm sm:text-base leading-relaxed mb-6 sm:mb-8 max-w-lg">{selected.description}</p>
               <ActionButtons />
             </section>
           </div>

@@ -132,11 +132,11 @@ const WishlistPage = () => {
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-5xl mx-auto my-8 dark:bg-gray-800">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-5xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-                    <h1 className="text-3xl md:text-4xl font-extrabold text-gray-800 flex items-center gap-3 dark:text-gray-100">
-                        <Heart className="w-8 h-8 md:w-10 md:h-10 text-primary" /> My Wishlists
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-800 flex items-center gap-3 dark:text-gray-100">
+                        <Heart className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" /> My Wishlists
                     </h1>
                     {/* Action Buttons (Create/Search) */}
                     <div className="flex items-center gap-2">
@@ -256,9 +256,9 @@ const WishlistPage = () => {
                                 }, 0) || 0; // Default to 0 if items array is missing
 
                                 return (
-                                    <div key={wishlist._id} className={`border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-center transition-all duration-300 dark:border-gray-700 ${!isActive ? 'opacity-60 bg-gray-50 dark:bg-gray-700/50' : 'hover:bg-gray-50 dark:hover:bg-gray-700/50'}`}>
+                                    <div key={wishlist._id} className={`border rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 transition-all duration-300 dark:border-gray-700 ${!isActive ? 'opacity-60 bg-gray-50 dark:bg-gray-700/50' : 'hover:bg-gray-50 dark:hover:bg-gray-700/50'}`}>
                                         {/* Wishlist Name, Item Count, Value */}
-                                        <Link to={`/wishlist/${wishlist._id}`} className="flex-grow mb-4 sm:mb-0 w-full sm:w-auto"> {/* Ensure link takes full width on mobile */}
+                                        <Link to={`/wishlist/${wishlist._id}`} className="flex-grow w-full sm:w-auto min-w-0"> {/* Ensure link takes full width on mobile */}
                                             <div className="flex items-center gap-3">
                                                 <span className={`w-3 h-3 rounded-full flex-shrink-0 ${isActive ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} title={isActive ? 'Active (Accessed recently)' : 'Inactive'}></span>
                                                 <h2 className="text-lg md:text-xl font-bold text-gray-800 dark:text-gray-100 truncate" title={wishlist.name}>{wishlist.name}</h2>

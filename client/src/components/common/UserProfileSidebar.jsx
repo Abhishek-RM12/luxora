@@ -78,8 +78,8 @@ const UserProfileSidebar = ({ isOpen, onClose, openChatbot }) => {
 
     return (
         <>
-            <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={onClose}></div>
-            <div className="fixed top-0 right-0 w-80 h-full bg-gradient-to-b from-purple-400 via-pink-500 to-red-500 dark:from-gray-800 dark:to-black shadow-xl z-50 p-6 flex flex-col text-white animate-slide-in-right">
+            <div className="fixed inset-0 bg-black bg-opacity-50 z-[55]" onClick={onClose}></div>
+            <div className="fixed top-0 right-0 w-[88vw] max-w-xs sm:w-80 h-full bg-gradient-to-b from-purple-400 via-pink-500 to-red-500 dark:from-gray-800 dark:to-black shadow-xl z-[60] p-5 sm:p-6 flex flex-col text-white animate-slide-in-right">
                 <button onClick={onClose} className="absolute top-4 right-4 text-white p-1 rounded-full hover:bg-white/20">
                     <X size={24} />
                 </button>

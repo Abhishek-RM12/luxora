@@ -17,17 +17,17 @@ const ProductGrid = ({ title, products, seeAllLink }) => {
   }
 
   return (
-    <section className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+    <section className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6">
       
       {/* 1. The Header with Title and "See All" link */}
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-4 sm:mb-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100">
           {title}
         </h2>
         {seeAllLink && (
           <Link 
             to={seeAllLink} 
-            className="text-primary font-semibold hover:underline"
+            className="text-primary font-semibold hover:underline text-sm sm:text-base whitespace-nowrap"
           >
             See All
           </Link>
@@ -36,7 +36,7 @@ const ProductGrid = ({ title, products, seeAllLink }) => {
 
       {/* 2. The Product Grid */}
       {/* We slice(0, 4) to only show the first 4 products for a "featured" grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
         {products.slice(0, 4).map((product) => (
           <ProductCard key={product._id} product={product} />
         ))}

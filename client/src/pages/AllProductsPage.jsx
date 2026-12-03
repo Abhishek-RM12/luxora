@@ -54,16 +54,16 @@ const AllProductsPage = () => {
     if (loading) return <LoadingSpinner />;
 
     return (
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
             {/* Optional: Add a back button */}
             <Link
                to="/"
-               className="inline-flex items-center text-primary hover:text-primary-dark mb-6 font-medium dark:text-primary-light dark:hover:text-primary"
+               className="inline-flex items-center text-primary hover:text-primary-dark mb-4 sm:mb-6 font-medium dark:text-primary-light dark:hover:text-primary"
             >
                 <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
 
-            <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-8 text-center">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6 sm:mb-8 text-center">
                 {/* Dynamically set title based on filter */}
                 {categoryFilter ? `Products in ${categoryFilter}` : 'All Products'}
             </h1>
@@ -80,7 +80,7 @@ const AllProductsPage = () => {
                     {error}
                 </div>
             ) : products.length > 0 ? (
-                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                      {products.map((product) => (
                          <ProductCard key={product._id} product={product} />
                      ))}

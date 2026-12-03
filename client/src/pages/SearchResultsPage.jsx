@@ -38,16 +38,16 @@ const SearchResultsPage = () => {
   if (error) return <div className="text-center text-error mt-8">{error}</div>;
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8 max-w-7xl mx-auto my-8">
-      <div className="mb-8">
-        <h1 className="text-4xl font-extrabold text-gray-900 flex items-center gap-3">
-          <Search className="w-10 h-10 text-primary" /> 
-          Search Results for: <span className="text-primary">{keyword}</span>
+    <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-7xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-100 flex flex-wrap items-center gap-2 sm:gap-3">
+          <Search className="w-7 h-7 sm:w-10 sm:h-10 text-primary flex-shrink-0" /> 
+          Search Results for: <span className="text-primary break-words">{keyword}</span>
         </h1>
       </div>
 
       {searchResults.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
           {searchResults.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}

@@ -90,36 +90,36 @@ const ProductCard = ({ product }) => {
           </h3>
           
           {/* Price and Action Buttons */}
-          <div className="mt-auto pt-3 flex items-end justify-between">
+          <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
             {/* ✅ NEW: Price with optional original price */}
-            <div className="flex items-baseline gap-2">
-              <span className="text-xl font-bold text-gray-900 dark:text-white">{formatCurrency(product.price)}</span>
+            <div className="flex items-baseline gap-2 min-w-0">
+              <span className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">{formatCurrency(product.price)}</span>
               {product.originalPrice && (
-                <span className="text-sm text-gray-500 line-through">{formatCurrency(product.originalPrice)}</span>
+                <span className="text-xs sm:text-sm text-gray-500 line-through">{formatCurrency(product.originalPrice)}</span>
               )}
             </div>
             
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
               <button
                 onClick={() => setIsAROpen(true)}
-                className="p-2 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:hover:bg-purple-800/60 transition-colors duration-300"
+                className="p-1.5 sm:p-2 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:hover:bg-purple-800/60 transition-colors duration-300"
                 title="Try in My Space (Live Camera AR)"
               >
-                <Camera className="w-5 h-5" />
+                <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
               <button
                 onClick={handleWishlistClick}
-                className={`p-2 rounded-full transition-colors duration-300 ${isInWishlist ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'}`}
+                className={`p-1.5 sm:p-2 rounded-full transition-colors duration-300 ${isInWishlist ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'}`}
                 title="Add to Wishlist"
               >
-                <Heart className="w-5 h-5" fill={isInWishlist ? 'currentColor' : 'none'} />
+                <Heart className="w-4 h-4 sm:w-5 sm:h-5" fill={isInWishlist ? 'currentColor' : 'none'} />
               </button>
               <button
                 onClick={handleAddToCart}
-                className="p-2 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors duration-300"
+                className="p-1.5 sm:p-2 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors duration-300"
                 title="Add to Cart"
               >
-                <ShoppingCart className="w-5 h-5" />
+                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
           </div>

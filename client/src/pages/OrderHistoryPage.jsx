@@ -47,9 +47,9 @@ const OrderHistoryPage = () => {
     }, [user, token]); // ✅ 3. Add 'token' to the dependency array
 
     return (
-        <div className="bg-white rounded-xl shadow-lg p-8 max-w-5xl mx-auto my-8">
-            <h1 className="text-4xl font-extrabold text-gray-900 mb-8 flex items-center justify-center gap-3">
-                <History className="w-8 h-8 text-primary" /> My Orders
+        <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-5xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8 flex items-center justify-center gap-3">
+                <History className="w-7 h-7 sm:w-8 sm:h-8 text-primary" /> My Orders
             </h1>
             
             {loading ? (

@@ -219,7 +219,7 @@ export default function LiveARModal({ product, isOpen, onClose }) {
           onMouseLeave={handleEnd}
           onTouchMove={handleMove}
           onTouchEnd={handleEnd}
-          className="relative w-full flex-grow bg-black overflow-hidden flex items-center justify-center min-h-[380px] sm:min-h-[500px]"
+          className="relative w-full flex-grow bg-black overflow-hidden flex items-center justify-center min-h-[280px] sm:min-h-[420px] md:min-h-[500px]"
           style={{ cursor: isDragging ? 'grabbing' : 'default' }}
         >
           {/* Live Video Feed */}
@@ -295,7 +295,7 @@ export default function LiveARModal({ product, isOpen, onClose }) {
 
           {/* Floating Instructions */}
           {stream && (
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md text-gray-200 px-4 py-1.5 rounded-full text-xs font-medium border border-white/10 pointer-events-none whitespace-nowrap shadow-lg">
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md text-gray-200 px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium border border-white/10 pointer-events-none max-w-[90%] text-center whitespace-normal sm:whitespace-nowrap shadow-lg">
               👆 Drag to position • Sliders to resize & blend
             </div>
           )}

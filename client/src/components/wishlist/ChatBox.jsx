@@ -57,10 +57,10 @@ const ChatBox = ({ wishlistId, initialMessages = [] }) => {
     };
 
     return (
-        <div className="fixed bottom-8 right-8 z-50">
+        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50">
             {isOpen ? (
                 // --- IF OPEN: Show the full chat window ---
-                <div className="w-80 h-96 bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in-up">
+                <div className="w-[calc(100vw-2rem)] sm:w-80 md:w-96 h-[65vh] max-h-[24rem] sm:h-96 bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in-up border dark:border-gray-700 dark:bg-gray-800">
                     <div className="bg-primary text-white p-3 font-semibold rounded-t-lg flex justify-between items-center">
                         <span>Live Chat</span>
                         <button onClick={() => setIsOpen(false)} className="hover:bg-primary-dark rounded-full p-1">

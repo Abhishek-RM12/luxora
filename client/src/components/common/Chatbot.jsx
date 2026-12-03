@@ -64,10 +64,10 @@ const Chatbot = ({ isOpen, onClose, onOpen }) => {
     };
 
     return (
-        <div className="fixed bottom-8 right-8 z-50">
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
             {isOpen ? (
                 // --- Chat Window ---
-                <div className="w-80 h-96 bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in-up dark:bg-gray-800 border dark:border-gray-700">
+                <div className="w-[calc(100vw-2rem)] sm:w-80 md:w-96 h-[70vh] max-h-[26rem] sm:h-96 bg-white rounded-lg shadow-2xl flex flex-col animate-fade-in-up dark:bg-gray-800 border dark:border-gray-700">
                     <div className="bg-primary text-white p-3 font-semibold rounded-t-lg flex justify-between items-center">
                         <span className="flex items-center gap-2"><Bot size={20} /> Luxora Assistant</span>
                         <button onClick={onClose} className="hover:bg-primary-dark rounded-full p-1 transition-colors">

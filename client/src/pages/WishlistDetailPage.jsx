@@ -80,29 +80,29 @@ console.log("--- END DEBUGGING ---");
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-8 max-w-5xl mx-auto my-8 dark:bg-gray-800">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-5xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
                 <div className="flex flex-col sm:flex-row justify-between items-start mb-2 gap-4">
-                    <div>
-                        <h1 className="text-4xl font-extrabold text-gray-800 flex items-center gap-3 dark:text-gray-100">
-                            <Heart className="w-10 h-10 text-primary" /> {wishlist.name}
+                    <div className="min-w-0">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-800 flex items-center gap-2 sm:gap-3 dark:text-gray-100 break-words">
+                            <Heart className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 text-primary flex-shrink-0" /> {wishlist.name}
                         </h1>
-                        <p className="text-gray-500 mt-1 dark:text-gray-400">Owned by: {wishlist.user?.name}</p>
+                        <p className="text-gray-500 mt-1 dark:text-gray-400 text-sm sm:text-base">Owned by: {wishlist.user?.name}</p>
                     </div>
                      <div className="flex flex-col sm:items-end gap-2 w-full sm:w-auto">
                         {totalValue > 0 && (
-                            <div className="text-right font-bold text-2xl text-primary">
+                            <div className="sm:text-right font-bold text-xl sm:text-2xl text-primary">
                                 Total: {formatCurrency(totalValue)}
                             </div>
                         )}
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             {/* This block will now render correctly */}
                             {isOwner && (
                                 <>
-                                    <button onClick={() => setIsAddProductsModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition-colors">
-                                        <PlusCircle size={20} /> Add Products
+                                    <button onClick={() => setIsAddProductsModalOpen(true)} className="flex items-center gap-2 px-3 sm:px-4 py-2 text-sm sm:text-base bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                        <PlusCircle size={18} /> Add Products
                                     </button>
-                                    <button onClick={() => setIsShareModalOpen(true)} className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-                                        <Users size={20} /> Share
+                                    <button onClick={() => setIsShareModalOpen(true)} className="flex items-center gap-2 px-3 sm:px-4 py-2 text-sm sm:text-base bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
+                                        <Users size={18} /> Share
                                     </button>
                                 </>
                             )}
@@ -122,16 +122,18 @@ console.log("--- END DEBUGGING ---");
                             const myVote = item.ratings.find(r => (r.user?._id || r.user) === user._id)?.vote;
 
                             return (
-                                <div key={item._id} className="border rounded-lg p-4 flex items-center gap-4 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700/50">
-                                    <img src={item.product.image} alt={item.product.name} className="w-20 h-20 object-cover rounded-md" />
-                                    <div className="flex-grow">
-                                        <Link to={`/product/${item.product._id}`} className="text-lg font-semibold text-gray-800 hover:text-primary dark:text-gray-200">
-                                            {item.product.name}
-                                        </Link>
-                                        <p className="text-lg font-bold text-primary">{formatCurrency(item.product.price)}</p>
+                                <div key={item._id} className="border rounded-lg p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700/50">
+                                    <div className="flex items-center gap-3 sm:gap-4 flex-grow min-w-0">
+                                        <img src={item.product.image} alt={item.product.name} className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md flex-shrink-0" />
+                                        <div className="flex-grow min-w-0">
+                                            <Link to={`/product/${item.product._id}`} className="text-base sm:text-lg font-semibold text-gray-800 hover:text-primary dark:text-gray-200 line-clamp-2 break-words">
+                                                {item.product.name}
+                                            </Link>
+                                            <p className="text-base sm:text-lg font-bold text-primary">{formatCurrency(item.product.price)}</p>
+                                        </div>
                                     </div>
 
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex items-center justify-end gap-4 flex-shrink-0">
                                         {isOwner ? (
                                             <div className="flex items-center gap-4">
                                                 <button onClick={() => likers.length > 0 && setModalData({ title: 'Liked By', users: likers, voteType: 'like' })} className="flex items-center gap-2 text-gray-600 hover:text-blue-600 disabled:hover:text-gray-600 disabled:cursor-not-allowed dark:text-gray-300" disabled={likers.length === 0}>

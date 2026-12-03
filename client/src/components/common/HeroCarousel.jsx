@@ -17,7 +17,7 @@ const bannerImages = [
 
 const HeroCarousel = () => {
   return (
-    <section className="w-full mb-12">
+    <section className="w-full mb-6 sm:mb-10">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={30}
@@ -26,7 +26,7 @@ const HeroCarousel = () => {
         autoplay={{ delay: 4000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         navigation={true}
-        className="mySwiper h-[350px] md:h-[450px] rounded-lg shadow-lg"
+        className="mySwiper h-[200px] sm:h-[320px] md:h-[420px] lg:h-[460px] rounded-lg shadow-lg"
       >
         {bannerImages.map((banner, index) => (
           <SwiperSlide key={index}>

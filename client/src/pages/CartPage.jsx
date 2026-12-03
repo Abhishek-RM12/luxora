@@ -64,9 +64,9 @@ const CartPage = () => {
     if (loading) return <LoadingSpinner />;
 
     return (
-        <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 max-w-6xl mx-auto my-8 dark:bg-gray-800">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-8 flex items-center gap-3 dark:text-gray-100">
-                <ShoppingCart className="w-8 h-8 sm:w-10 sm:h-10 text-primary" /> Shopping Cart
+        <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-6xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 sm:mb-8 flex items-center gap-3 dark:text-gray-100">
+                <ShoppingCart className="w-7 h-7 sm:w-10 sm:h-10 text-primary" /> Shopping Cart
             </h1>
 
             {error && <div className="text-center text-red-500 bg-red-100 p-3 rounded-lg mb-4">{error}</div>}
@@ -93,7 +93,7 @@ const CartPage = () => {
                     </div>
 
                     <div className="lg:col-span-1">
-                        <div className="bg-gray-50 rounded-xl p-6 sticky top-28 shadow-inner dark:bg-gray-700/50">
+                        <div className="bg-gray-50 rounded-xl p-4 sm:p-6 lg:sticky lg:top-28 shadow-inner dark:bg-gray-700/50">
                             <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6 border-b pb-3 dark:border-gray-600">
                                 Order Summary
                             </h2>

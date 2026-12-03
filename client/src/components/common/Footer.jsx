@@ -93,7 +93,7 @@ const Footer = () => {
             LUXORA
           </Link>
           {/* Language / Country Selectors (Placeholder Buttons) */}
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 px-4">
             {/* NOTE: These buttons currently do nothing when clicked */}
             <button type='button' className="border border-gray-500 rounded px-4 py-2 text-xs hover:bg-gray-700 flex items-center gap-2 transition-colors disabled:opacity-50" disabled title="Language selection not implemented">
               <Globe size={14} /> English

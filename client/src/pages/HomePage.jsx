@@ -224,42 +224,42 @@ const HomePage = () => {
 
             <HeroCarousel />
 
-            <section className="text-center bg-white py-16 px-4 rounded-lg shadow-md dark:bg-gray-800 -mt-10 relative z-10">
-                 <div key={heroIndex} className="min-h-[160px] animate-fade-in-down">
-                    <h1 className="text-5xl md:text-6xl font-extrabold mb-4 text-gray-800 dark:text-gray-100">
+            <section className="text-center bg-white py-8 sm:py-12 md:py-16 px-4 rounded-lg shadow-md dark:bg-gray-800 -mt-4 sm:-mt-8 md:-mt-10 relative z-10">
+                 <div key={heroIndex} className="min-h-[110px] sm:min-h-[150px] animate-fade-in-down">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-3 sm:mb-4 text-gray-800 dark:text-gray-100">
                         {heroContent[heroIndex].title}
                     </h1>
-                    <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+                    <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 max-w-2xl mx-auto">
                         {heroContent[heroIndex].subtitle}
                     </p>
                 </div>
-                <form onSubmit={handleSearchSubmit} className="mt-8 mb-6 flex justify-center">
+                <form onSubmit={handleSearchSubmit} className="mt-4 sm:mt-8 mb-6 flex justify-center">
                     <div className="relative w-full max-w-xl flex">
                         <input
                             type="text"
                             placeholder="Search for products..."
-                            className="flex-grow p-4 pl-12 pr-4 rounded-l-full text-gray-800 border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
+                            className="flex-grow min-w-0 py-3 sm:py-4 pl-10 sm:pl-12 pr-3 sm:pr-4 text-sm sm:text-base rounded-l-full text-gray-800 border-2 border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"
                             value={searchInput}
                             onChange={(e) => setSearchInput(e.target.value)}
                          />
-                        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-6 h-6" />
-                        <button type="submit" className="px-8 py-3 bg-primary text-white font-bold rounded-r-full shadow-lg hover:bg-primary-dark transition-colors">Search</button>
+                        <Search className="absolute left-3.5 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 sm:w-6 sm:h-6" />
+                        <button type="submit" className="px-4 sm:px-8 py-3 bg-primary text-white text-sm sm:text-base font-bold rounded-r-full shadow-lg hover:bg-primary-dark transition-colors whitespace-nowrap">Search</button>
                     </div>
                 </form>
-                <div className="flex justify-center gap-4">
-                    <button onClick={handleShopNowClick} className="px-10 py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-primary-dark transform hover:scale-105 transition-all duration-300">Shop Now</button>
-                    <button onClick={() => navigate('/ar-studio')} className="px-10 py-4 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transform hover:scale-105 transition-all duration-300">Try AR View</button>
+                <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+                    <button onClick={handleShopNowClick} className="px-6 sm:px-10 py-3 sm:py-4 bg-primary text-white font-bold rounded-lg shadow-lg hover:bg-primary-dark transform hover:scale-105 transition-all duration-300">Shop Now</button>
+                    <button onClick={() => navigate('/ar-studio')} className="px-6 sm:px-10 py-3 sm:py-4 bg-blue-600 text-white font-bold rounded-lg shadow-lg hover:bg-blue-700 transform hover:scale-105 transition-all duration-300">Try AR View</button>
                 </div>
             </section>
 
-            <aside className="bg-white rounded-lg shadow-md p-8 dark:bg-gray-800">
-                <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-3"><Filter className="w-8 h-8 text-primary" /> Filters</h2>
+            <aside className="bg-white rounded-lg shadow-md p-4 sm:p-6 md:p-8 dark:bg-gray-800">
+                <div className="flex flex-wrap justify-between items-center gap-2 mb-4 sm:mb-6">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2 sm:gap-3"><Filter className="w-6 h-6 sm:w-8 sm:h-8 text-primary" /> Filters</h2>
                     <button onClick={handleClearFilters} className="flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
                         <XCircle size={16} /> Clear All
                     </button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-end">
                     {/* Category Dropdown */}
                     <div>
                         <label htmlFor="category-select" className="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">Category</label>
@@ -287,12 +287,12 @@ const HomePage = () => {
                     {/* Rating */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-400 mb-1">Rating</label>
-                        <div className="flex items-center justify-around bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
+                        <div className="flex flex-wrap items-center justify-around gap-1 bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
                             {[4, 3, 2, 1].map(star => (
                                 <button
                                     key={star}
                                     onClick={() => setRating(rating === star ? 0 : star)}
-                                    className={`flex items-center gap-1 px-3 py-1 rounded-md text-sm font-semibold transition-colors ${rating === star ? 'bg-primary text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                                    className={`flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-md text-sm font-semibold transition-colors ${rating === star ? 'bg-primary text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                                 >
                                     {star}<Star size={14} className="text-yellow-400" fill="currentColor"/>
                                 </button>
@@ -303,7 +303,7 @@ const HomePage = () => {
             </aside>
 
             {/* --- Main Content Area --- */}
-            <main id="products" ref={productsRef} className="container mx-auto px-4"> {/* Added px-4 for padding consistency */}
+            <main id="products" ref={productsRef} className="container mx-auto px-0 sm:px-2">
                 {/* Loading/Error for Filtered Results */}
                 {loading && anyFilterActive && <LoadingSpinner />}
                 {error && !loading && (
@@ -316,9 +316,9 @@ const HomePage = () => {
                     anyFilterActive ? (
                         // --- Filtered Results View ---
                         <section>
-                            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-8 text-center">Filtered Results</h2>
+                            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6 sm:mb-8 text-center">Filtered Results</h2>
                             {products.length > 0 ? (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8"> {/* Standardized gap */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                                     {products.map((product) => <ProductCard key={product._id} product={product} />)}
                                 </div>
                             ) : (
@@ -338,7 +338,7 @@ const HomePage = () => {
                             {categoriesForTabs.length > 0 && (
                                 <section>
                                     <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b pb-4 dark:border-gray-700">
-                                        <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+                                        <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100">
                                             Shop by Category
                                         </h2>
                                         <Link
@@ -355,7 +355,7 @@ const HomePage = () => {
                                             <button
                                                 key={catName}
                                                 onClick={() => setActiveCategoryTab(catName)}
-                                                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                                                className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                                                     activeCategoryTab === catName
                                                         ? 'bg-primary text-white shadow'
                                                         : 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'
@@ -377,7 +377,7 @@ const HomePage = () => {
                                                 {categoryTabError}
                                             </div>
                                         ) : categoryTabProducts.length > 0 ? (
-                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                                                 {categoryTabProducts.map((product) => (
                                                     <ProductCard key={product._id} product={product} />
                                                 ))}

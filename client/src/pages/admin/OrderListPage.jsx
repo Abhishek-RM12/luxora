@@ -67,10 +67,10 @@ const OrderListPage = () => {
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-8 max-w-7xl mx-auto my-8 dark:bg-gray-800">
-                <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-                    <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-3">
-                        <Package className="w-8 h-8 text-primary" /> All Orders
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-7xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-3">
+                        <Package className="w-7 h-7 sm:w-8 sm:h-8 text-primary" /> All Orders
                     </h1>
                     
                     <div className="relative w-full sm:w-80">

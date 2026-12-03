@@ -44,13 +44,13 @@ const TopSellingPage = () => {
   if (loading) return <LoadingSpinner />;
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-8 max-w-6xl mx-auto my-8">
-      <Link to="/" className="inline-flex items-center text-primary hover:text-primary-dark mb-6 font-medium">
+    <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-6xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+      <Link to="/" className="inline-flex items-center text-primary hover:text-primary-dark mb-4 sm:mb-6 font-medium">
         <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
       </Link>
 
-      <h1 className="text-4xl font-extrabold text-gray-900 mb-8 text-center flex items-center justify-center gap-3">
-        <TrendingUp className="w-8 h-8 text-green-500" /> Top Selling Products
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-6 sm:mb-8 text-center flex items-center justify-center gap-2 sm:gap-3">
+        <TrendingUp className="w-7 h-7 sm:w-8 sm:h-8 text-green-500 flex-shrink-0" /> Top Selling Products
       </h1>
 
       

@@ -211,18 +211,18 @@ const ProductPage = () => {
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 max-w-6xl mx-auto my-8 dark:bg-gray-800">
-                <Link to="/" className="inline-flex items-center text-primary hover:text-primary-dark mb-6 font-medium dark:text-primary-light dark:hover:text-primary">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-6xl mx-auto my-4 sm:my-8 dark:bg-gray-800">
+                <Link to="/" className="inline-flex items-center text-primary hover:text-primary-dark mb-4 sm:mb-6 font-medium dark:text-primary-light dark:hover:text-primary">
                     <ArrowLeft className="w-5 h-5 mr-2" /> Back to Products
                 </Link>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8">
                     {/* Image Column */}
-                    <div className="lg:col-span-2 flex justify-center items-start pt-4 md:pt-0 bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
+                    <div className="lg:col-span-2 flex justify-center items-center bg-gray-100 dark:bg-gray-700 p-4 rounded-lg">
                         <img
                             src={product.image}
                             alt={product.name}
-                            className="w-full h-auto max-h-96 object-contain rounded-md"
+                            className="w-full h-auto max-h-72 sm:max-h-96 object-contain rounded-md"
                             onError={(e) => { e.target.onerror = null; e.target.src='/images/placeholder.png';}}
                         />
                     </div>
@@ -260,22 +260,22 @@ const ProductPage = () => {
                         )}
                         {/* --- END FIXED BLOCK --- */}
 
-                        <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-3">{product.name}</h1>
+                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 dark:text-gray-100 mb-3 break-words">{product.name}</h1>
 
-                        <div className="flex items-center mb-4">
+                        <div className="flex flex-wrap items-center gap-2 mb-4">
                             <Rating value={product.rating} text={`(${product.numReviews} Reviews)`} />
                             {product.numReviews > 0 && (
-                                <a href="#reviews" className="ml-3 text-sm font-medium text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-primary">
+                                <a href="#reviews" className="text-sm font-medium text-primary hover:text-primary-dark dark:text-primary-light dark:hover:text-primary">
                                     See Reviews
                                 </a>
                             )}
                         </div>
 
-                        <p className="text-gray-600 dark:text-gray-300 text-base md:text-lg mb-4 leading-relaxed">{product.description}</p>
+                        <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg mb-4 leading-relaxed">{product.description}</p>
 
                         <div className="border-t border-b py-4 my-4 dark:border-gray-700">
-                            <div className="flex flex-wrap items-center justify-between gap-4">
-                                <span className="text-3xl md:text-4xl font-bold text-primary dark:text-primary-light">{formatCurrency(product.price)}</span>
+                            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+                                <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary dark:text-primary-light">{formatCurrency(product.price)}</span>
                                 <div className="text-md md:text-lg">
                                     Status: {product.countInStock > 0 ?
                                         <span className="text-green-600 font-semibold dark:text-green-400">In Stock {product.countInStock < 10 && `(Only ${product.countInStock} left!)`}</span> :

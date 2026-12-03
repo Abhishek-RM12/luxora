@@ -94,9 +94,9 @@ const OrderDetailsPage = () => {
 
     return (
         <>
-            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 max-w-4xl mx-auto my-8 dark:bg-gray-800" ref={componentToPrintRef}>
-                <div className="flex justify-between items-center mb-6">
-                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 max-w-4xl mx-auto my-4 sm:my-8 dark:bg-gray-800" ref={componentToPrintRef}>
+                <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
+                    <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 break-all">
                         Order #{order.orderNumber || order._id.substring(18)}
                     </h1>
                     {/* Print Button (uncomment once ReactToPrint is set up) */}
@@ -116,7 +116,7 @@ const OrderDetailsPage = () => {
                         {/* Tracking */}
                         <TrackingTimeline history={order.trackingHistory} />
                         {/* Shipping */}
-                        <div className="border-b pb-4 dark:border-gray-700">
+                        <div className="border-b pb-4 dark:border-gray-700 break-words">
                             <h2 className="text-xl font-semibold mb-2 text-gray-700 dark:text-gray-200">Shipping</h2>
                             <p><strong>Name: </strong>{order.shippingAddress.name || order.user.name}</p>
                             <p><strong>Email: </strong>
@@ -143,10 +143,10 @@ const OrderDetailsPage = () => {
                         <div>
                             <h2 className="text-xl font-semibold mb-2 text-gray-700 dark:text-gray-200">Order Items</h2>
                             {order.orderItems.map((item) => (
-                                <div key={item._id || item.product} className="flex items-center gap-4 py-3 border-b last:border-b-0 dark:border-gray-700">
-                                    <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded flex-shrink-0"/>
-                                    <div className="flex-grow">
-                                        <Link to={`/product/${item.product}`} className="font-semibold hover:underline dark:text-gray-100">{item.name}</Link>
+                                <div key={item._id || item.product} className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 py-3 border-b last:border-b-0 dark:border-gray-700">
+                                    <img src={item.image} alt={item.name} className="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded flex-shrink-0"/>
+                                    <div className="flex-grow min-w-0">
+                                        <Link to={`/product/${item.product}`} className="font-semibold hover:underline dark:text-gray-100 break-words">{item.name}</Link>
                                         <p className="text-sm text-gray-500 dark:text-gray-400">{item.qty} x {formatCurrency(item.price)}</p>
                                         {/* Return status */}
                                         {item.returnStatus && item.returnStatus !== 'None' && (
@@ -178,7 +178,7 @@ const OrderDetailsPage = () => {
                     </div>
                     {/* Summary */}
                     <div className="md:col-span-1">
-                        <div className="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg shadow-inner sticky top-8">
+                        <div className="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg shadow-inner md:sticky md:top-24">
                             <h2 className="text-xl md:text-2xl font-bold mb-4 border-b pb-2 dark:border-gray-600 dark:text-gray-100">Order Summary</h2>
                             <div className="space-y-2 text-sm md:text-base">
                                 <div className="flex justify-between"><span>Items</span><span className="font-medium dark:text-gray-100">{formatCurrency(order.itemsPrice)}</span></div>

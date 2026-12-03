@@ -41,47 +41,49 @@ const CartItem = ({ item, onUpdateQty, onRemoveItem }) => {
     };
 
     return (
-        <div className="flex items-center gap-4 sm:gap-6 border-b py-6 last:border-b-0 dark:border-gray-700">
-            {/* Product Image Link */}
-            <Link to={`/product/${_id}`} className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 block"> {/* Added block */}
-                <img
-                    src={image || `https://placehold.co/100x100/E0E7FF/3B82F6?text=No+Image`} // Add fallback directly
-                    alt={name || 'Product Image'} // Add fallback alt text
-                    className="w-full h-full object-cover rounded-md border dark:border-gray-700"
-                    // Simplified onError
-                    onError={(e) => { e.target.src = `https://placehold.co/100x100/E0E7FF/3B82F6?text=Error`; }}
-                />
-            </Link>
-
-            {/* Product Details */}
-            <div className="flex-grow">
-                <Link 
-                  to={`/product/${_id}`} 
-                  className="font-semibold text-lg text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-primary line-clamp-2" // Added line-clamp
-                  title={name} // Add title attribute for long names
-                >
-                    {name || 'Unknown Product'} {/* Add fallback name */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 border-b py-4 sm:py-6 last:border-b-0 dark:border-gray-700">
+            <div className="flex items-start sm:items-center gap-3 sm:gap-5 flex-grow min-w-0">
+                {/* Product Image Link */}
+                <Link to={`/product/${_id}`} className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 block"> {/* Added block */}
+                    <img
+                        src={image || `https://placehold.co/100x100/E0E7FF/3B82F6?text=No+Image`} // Add fallback directly
+                        alt={name || 'Product Image'} // Add fallback alt text
+                        className="w-full h-full object-cover rounded-md border dark:border-gray-700"
+                        // Simplified onError
+                        onError={(e) => { e.target.src = `https://placehold.co/100x100/E0E7FF/3B82F6?text=Error`; }}
+                    />
                 </Link>
-                {/* --- THIS IS THE FIX --- */}
-                <p className="text-gray-600 mt-1 dark:text-gray-400">{formatCurrency(price)}</p>
-                {/* --- END FIX --- */}
-                
-                {/* Low Stock Warning */}
-                {countInStock > 0 && countInStock < 10 && (
-                    <p className="text-xs sm:text-sm font-semibold text-red-500 mt-2">
-                        Only {countInStock} left in stock - order soon!
-                    </p>
-                )}
-                {/* Out of Stock (if still needed after backend fix) */}
-                {countInStock <= 0 && (
-                     <p className="text-sm font-semibold text-red-500 mt-2">
-                         Out of Stock
-                     </p>
-                )}
+
+                {/* Product Details */}
+                <div className="flex-grow min-w-0">
+                    <Link 
+                      to={`/product/${_id}`} 
+                      className="font-semibold text-base sm:text-lg text-gray-800 hover:text-primary dark:text-gray-100 dark:hover:text-primary line-clamp-2 break-words" // Added line-clamp
+                      title={name} // Add title attribute for long names
+                    >
+                        {name || 'Unknown Product'} {/* Add fallback name */}
+                    </Link>
+                    {/* --- THIS IS THE FIX --- */}
+                    <p className="text-gray-600 mt-1 dark:text-gray-400 text-sm sm:text-base">{formatCurrency(price)}</p>
+                    {/* --- END FIX --- */}
+                    
+                    {/* Low Stock Warning */}
+                    {countInStock > 0 && countInStock < 10 && (
+                        <p className="text-xs sm:text-sm font-semibold text-red-500 mt-1.5">
+                            Only {countInStock} left in stock - order soon!
+                        </p>
+                    )}
+                    {/* Out of Stock (if still needed after backend fix) */}
+                    {countInStock <= 0 && (
+                         <p className="text-xs sm:text-sm font-semibold text-red-500 mt-1.5">
+                             Out of Stock
+                         </p>
+                    )}
+                </div>
             </div>
 
             {/* Quantity Controls & Remove Button */}
-            <div className="flex flex-col sm:flex-row items-end sm:items-center gap-3 sm:gap-4">
+            <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pl-24 sm:pl-0 flex-shrink-0">
                 {/* Only show quantity controls if item is in stock */}
                 {countInStock > 0 ? (
                     <div className="flex items-center border rounded-lg dark:border-gray-600">
